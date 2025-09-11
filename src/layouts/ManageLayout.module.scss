@@ -1,0 +1,13 @@
+.container{
+  margin: 0 auto;
+  padding: 24px 0;
+  display: flex;
+  width: 1200px;
+  .left{
+  width: 120px;
+  }
+  .right{
+    margin-left: 20px;
+    flex: 1;
+  }
+}

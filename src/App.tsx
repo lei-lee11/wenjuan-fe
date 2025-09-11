@@ -1,10 +1,11 @@
 import React from 'react';
-import List from './pages/List';
-import './App.css';
-
+import { RouterProvider } from 'react-router-dom';
+import './App.css'
+import router from './router';
+import 'antd/dist/reset.css'
 function App() {
   return (
-    <List/>
+    <RouterProvider router={router} />
   );
 }
 

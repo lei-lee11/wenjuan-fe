@@ -1,0 +1,11 @@
+.container{
+  min-height: calc(100vh - 64px - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+  .info{
+    text-align: center;
+  }
+}
