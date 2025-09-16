@@ -1,0 +1,25 @@
+.canvas{
+  min-height: 100%;
+  background-color: #fff;
+  overflow: hidden;
+}
+.component-wapper{ 
+  margin: 12px;
+  border: 1px solid #fff; 
+  padding: 12px;
+  border-radius: 3px;
+
+  &:hover{
+    border-color: #d9d9d9;
+  }
+}
+.lock{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.component{
+  pointer-events: none;
+}
+.selected{
+  border-color: #1890ff !important;
+}

@@ -1,22 +1,34 @@
 import React,{FC} from "react";
 import styles from './index.module.scss'
+import { useDispatch } from "react-redux";
+import { changeSelectedId } from "../../../store/componentsReducer";
 import useLoadQuestionData from "../../../hooks/useLoadQuestionData";
+import EditCanvas from "./EditCanvas";
+import LeftPanel from "./LeftPanel";
+import RightPanel from "./RightPanel";
+import EditHeader from "./EditHeader";
 const Edit:FC = () => {
-  const{loading,data}=useLoadQuestionData()
+  useLoadQuestionData()
+  const dispatch = useDispatch()
+  function clearSelected(){
+    dispatch(changeSelectedId(''))
+  }
   return (
     <div className={styles.container}>
-      <div >header</div>
+        <EditHeader/>
       <div className={styles['content-wapper']}>
         <div className={styles.content}>
-          <div className={styles.left}>Left</div>
-          <div className={styles.main}>
+          <div className={styles.left}>
+            <LeftPanel />
+          </div>
+          <div className={styles.main} onClick={clearSelected}>
             <div className={styles['canvas-wapper']}>
-              <div style={{height:"900px"}}>
-                huabu
-              </div>
+              <EditCanvas />
             </div>
           </div>
-          <div className={styles.right}>Right</div>
+          <div className={styles.right}>
+            <RightPanel />
+          </div>
         </div>
       </div>
     </div>

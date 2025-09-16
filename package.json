@@ -23,6 +23,7 @@
     "axios": "^1.11.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
+    "lodash.clonedeep": "^4.5.0",
     "mockjs": "^1.1.0",
     "prettier": "^3.6.2",
     "react": "^19.1.1",
@@ -60,6 +61,7 @@
   },
   "devDependencies": {
     "@craco/craco": "^7.1.0",
+    "@types/lodash": "^4.17.20",
     "@types/mockjs": "^1.0.10"
   }
 }
