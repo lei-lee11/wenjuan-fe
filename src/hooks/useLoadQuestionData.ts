@@ -4,6 +4,7 @@ import { getQuestionService } from "../services/question";
 import { useDispatch } from "react-redux";
 import { resetCompoents } from "../store/componentsReducer";
 import { useRequest } from "ahooks";
+import { resetPageInfo } from "../store/pageInfoReducer";
 function useLoadQuestionData(){ 
    const {id=''} = useParams();
    const dispatch = useDispatch();
@@ -15,8 +16,9 @@ function useLoadQuestionData(){
     })
    useEffect(()=>{
       if(!data)return
-      const{title='',componentList=[]}=data;
+      const{title='',componentList=[],desc='',js='',css=''}=data;
       dispatch(resetCompoents({selectedId:'',componentList,copidComponent:null}))
+      dispatch(resetPageInfo({title,desc,css,js}))
    },[data])
 
 

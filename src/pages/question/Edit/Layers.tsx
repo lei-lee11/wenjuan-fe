@@ -6,6 +6,9 @@ import { useDispatch } from 'react-redux'
 import { EyeInvisibleOutlined,LockOutlined } from '@ant-design/icons'
 import { changeSelectedId,HideComponent,toggleSelectedComponentLock } from '../../../store/componentsReducer'
 import { Input,Button,Space } from 'antd'
+import SortableContainer from '../../../components/QuestionComponents/DragSortable/SortableContainer'
+import { SortableItem } from '../../../components/QuestionComponents/DragSortable/SortableItem'
+import { moveComponent } from '../../../store/componentsReducer'
 import classNames from 'classnames'
 const Layers:FC=()=>{
   const dispatch = useDispatch()
@@ -23,7 +26,6 @@ const Layers:FC=()=>{
         setChangingTitle(fe_id)
       }
     }
-    console.log(changingTitle)
   }
   function handleValueChange(event: ChangeEvent<HTMLInputElement>){
     const newTitle = event.target.value.trim();
@@ -37,10 +39,16 @@ const Layers:FC=()=>{
   function changeLocked(){
     dispatch(toggleSelectedComponentLock())
   }
+  function handleDragEnd( oldIndex: number, newIndex: number ){
+    console.log('oldIndex',oldIndex,'newIndex',newIndex)
+    dispatch(moveComponent({oldIndex,newIndex}));
+  }
+
+  const componentListWithId=componentList.map(c=>({...c,id:c.fe_id}))
 
   return (
-    <div>
-      {componentList.map((c,index)=>{
+    <SortableContainer items={componentListWithId} onDragEnd={handleDragEnd}>
+      {componentList.map(c=>{
         const {title,fe_id,isHidden,isLocked}=c;
         const titleDefaultClassName=styles.title;
         const titleSelectedClassName=styles.selected;
@@ -48,37 +56,40 @@ const Layers:FC=()=>{
           [titleDefaultClassName]:true,
           [titleSelectedClassName]:fe_id===selectedId})
         return (
-          <div className={styles.wrapper} >
-            <div onClick={()=>handleTitleClick(fe_id)} className={titleClassName}>
-              {fe_id===changingTitle&&<Input  value={title} 
-                                              onPressEnter={()=>{setChangingTitle('')}}
-                                              onBlur={()=>{setChangingTitle('')}}
-                                              onChange={handleValueChange}/>}
-              {fe_id!==changingTitle&&<div>{title}</div>}
-            </div>
-            <div className={styles.handler}>
-              <Space> 
-                <Button 
+          <SortableItem id={fe_id} key={fe_id}> 
+            <div className={styles.wrapper}>
+              <div onClick={()=>handleTitleClick(fe_id)} className={titleClassName}>
+                {fe_id===changingTitle&&<Input  value={title} 
+                                                onPressEnter={()=>{setChangingTitle('')}}
+                                                onBlur={()=>{setChangingTitle('')}}
+                                                onChange={handleValueChange}/>}
+                {fe_id!==changingTitle&&<div>{title}</div>}
+              </div>
+              <div className={styles.handler}>
+                <Space> 
+                  <Button 
+                      size='small'
+                      shape='circle'
+                      className={isHidden?styles.btn:''} 
+                      icon={<EyeInvisibleOutlined/>} 
+                      type={isHidden?'primary':'text'}
+                      onClick={()=>changeHidden(fe_id,!isHidden)}/>
+                  <Button 
                     size='small'
                     shape='circle'
-                    className={isHidden?styles.btn:''} 
-                    icon={<EyeInvisibleOutlined/>} 
-                    type={isHidden?'primary':'text'}
-                    onClick={()=>changeHidden(fe_id,!isHidden)}/>
-                <Button 
-                  size='small'
-                  shape='circle'
-                  className={isLocked?styles.btn:''} 
-                  icon={<LockOutlined/> } 
-                  type={isLocked?'primary':'text'}
-                  onClick={changeLocked}/>
-              </Space>            
+                    className={isLocked?styles.btn:''} 
+                    icon={<LockOutlined/> } 
+                    type={isLocked?'primary':'text'}
+                    onClick={changeLocked}/>
+                </Space>            
+              </div>
             </div>
-          </div>
+          </SortableItem>
+         
         )
       }
         )}
-    </div>
+    </SortableContainer>
   )
 }
 export default Layers

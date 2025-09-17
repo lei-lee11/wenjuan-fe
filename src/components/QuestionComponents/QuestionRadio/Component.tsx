@@ -4,7 +4,6 @@ import {QuestionRadioPropsType,QuestionRadioDefaultProps} from './interface'
 const {Paragraph} = Typography
 const Component :FC <QuestionRadioPropsType>= (props:QuestionRadioPropsType) =>{ 
   const {title='',isVertical=false,options=[],value=''}={...QuestionRadioDefaultProps,...props}
-  console.log('isV',isVertical)
   return (
     <div>
       <Paragraph>{title}</Paragraph>

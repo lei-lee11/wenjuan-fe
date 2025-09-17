@@ -7,14 +7,14 @@ import { updateQuestionService,duplicationQuestionService } from '../services/qu
 import { EditOutlined, LineChartOutlined,CopyOutlined,DeleteOutlined,StarOutlined } from '@ant-design/icons';
 export type PropsType = {
       _id:string
-      question:string
+      title:string
       ispublished:boolean
       isStar:boolean
       answerCount:number
       createdDate:string
 }
 const QuestionCard:FC<PropsType>=(props: PropsType)=>{
-  const {_id,question,ispublished,isStar,answerCount,createdDate} = props;
+  const {_id,title,ispublished,isStar,answerCount,createdDate} = props;
   const nav = useNavigate();
   const [isStarState,setIsStarState]=useState(isStar);
   const [isDeleteState,setIsDeleteState]=useState(false);
@@ -55,7 +55,7 @@ const QuestionCard:FC<PropsType>=(props: PropsType)=>{
           <Link to ={ispublished?`/question/stat/${_id}`:`/question/edit/${_id}`}>
           <Space>
             {isStarState&&<StarOutlined style={{color:"red"}}/>}
-            {question}
+            {title}
           </Space>
           </Link>
         </div>

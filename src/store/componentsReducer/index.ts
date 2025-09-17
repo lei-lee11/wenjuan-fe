@@ -1,5 +1,6 @@
 import { createSlice,nanoid,PayloadAction } from "@reduxjs/toolkit";
 import { ComponentPropsType } from "../../components/QuestionComponents";
+import { arrayMove } from "@dnd-kit/sortable";
 import cloneDeep from 'lodash/cloneDeep'
 export type ComponentInfoType={
   fe_id:string;
@@ -128,7 +129,7 @@ export const componentSlice = createSlice({
     //选中下一个组件
     selectNextComponent(state:ComponentsStateType){
       const {componentList,selectedId}=state;
-      const visibleComponentList=state.componentList.filter(c=>!c.isHidden);
+      const visibleComponentList=componentList.filter(c=>!c.isHidden);
       const index=visibleComponentList.findIndex(c=>c.fe_id===selectedId);
       if(index===-1) state.selectedId=visibleComponentList[0].fe_id;
       else{
@@ -146,6 +147,7 @@ export const componentSlice = createSlice({
         selectedComponent.isLocked=!selectedComponent.isLocked;
       }
   },
+  //修改组件标题
     changeComponentTitle(state:ComponentsStateType,action:PayloadAction<{fe_id:string,title:string}>){
         const {fe_id,title}=action.payload;
         const {componentList}=state;
@@ -153,13 +155,21 @@ export const componentSlice = createSlice({
         if(curCom){
           curCom.title=title;
         }
-    }
+    },
+
+    //移动组件
+    moveComponent(state:ComponentsStateType,action:PayloadAction<{oldIndex:number,newIndex:number}>){ 
+      const {componentList}=state;
+      const {oldIndex,newIndex}=action.payload;
+      state.componentList=arrayMove(componentList,oldIndex,newIndex);
+    },
 
 } 
   
 })
 export const {resetCompoents,changeSelectedId,addComponent,
               changeComponentProps,deleteComponent,HideComponent,
-              CopySelectedComponent,PasteCopiedComponent,selectPrevComponent
-              ,selectNextComponent,toggleSelectedComponentLock,changeComponentTitle} = componentSlice.actions
+              CopySelectedComponent,PasteCopiedComponent,selectPrevComponent,
+              selectNextComponent,toggleSelectedComponentLock,changeComponentTitle,
+              moveComponent} = componentSlice.actions
 export default componentSlice.reducer

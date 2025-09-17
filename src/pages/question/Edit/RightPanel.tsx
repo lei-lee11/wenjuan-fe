@@ -20,6 +20,9 @@ const RightPanel:FC = () => {
       setActiveKey(TabKey.setting)
     }
   },[selectedId])
+  const handleTabChange = (key: string) => {
+    setActiveKey(key as TabKey)
+  }
   const tabItems : TabsProps['items'] = [
     {
       key: TabKey.prop,
@@ -46,7 +49,7 @@ const RightPanel:FC = () => {
   
   return (
     <div>
-      <Tabs activeKey={activeKey} items={tabItems}  />
+      <Tabs activeKey={activeKey} items={tabItems} onChange={handleTabChange} />
     </div>
   )
 }
