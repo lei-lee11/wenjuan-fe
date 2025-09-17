@@ -1,6 +1,7 @@
 import React, { FC } from "react";
 import { Button, Space, Tooltip } from "antd";
 import { useDispatch } from "react-redux";
+import { ActionCreators } from "redux-undo";
 import {
 	deleteComponent,
 	HideComponent,
@@ -16,7 +17,9 @@ import {
 	EyeInvisibleOutlined,
 	LockOutlined,
 	UpOutlined,
-  DownOutlined
+  DownOutlined,
+  UndoOutlined,
+  RedoOutlined
 } from "@ant-design/icons";
 import useGetComponentInfo from "../../../hooks/useGetComponentInfo";
 const EditToolBar: FC = () => {
@@ -45,6 +48,12 @@ const EditToolBar: FC = () => {
   }
   function handleDown(){
     dispatch(moveComponent({oldIndex:selectedIdIndex,newIndex:selectedIdIndex+1}));
+  }
+  function undo(){
+    dispatch(ActionCreators.undo())
+  }
+  function redo(){
+    dispatch(ActionCreators.redo())
   }
 	return (
 		<Space>
@@ -98,6 +107,20 @@ const EditToolBar: FC = () => {
           disabled={isLast}
 					icon={<DownOutlined />}
 					onClick={handleDown}
+				></Button>
+			</Tooltip>
+      <Tooltip title="撤销">
+				<Button
+					shape="circle"
+					icon={<UndoOutlined />}
+					onClick={undo}
+				></Button>
+			</Tooltip>
+      <Tooltip title="重做">
+				<Button
+					shape="circle"
+					icon={<RedoOutlined />}
+					onClick={redo}
 				></Button>
 			</Tooltip>
 		</Space>

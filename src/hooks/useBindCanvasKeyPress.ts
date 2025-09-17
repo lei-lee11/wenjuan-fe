@@ -1,5 +1,6 @@
 import { useKeyPress } from "ahooks";
 import { useDispatch } from "react-redux";
+import { ActionCreators } from "redux-undo";
 import { deleteComponent,CopySelectedComponent,PasteCopiedComponent,
         selectPrevComponent,selectNextComponent } from "../store/componentsReducer";
 const useBindCanvasKeyPress=()=>{
@@ -34,6 +35,16 @@ const useBindCanvasKeyPress=()=>{
   useKeyPress(['downarrow'],()=>{
     if(!isActiveElement())return;
     dispatch(selectNextComponent())
+  })
+  //撤销
+  useKeyPress(['ctrl.z'],()=>{
+    if(!isActiveElement())return;
+    dispatch( ActionCreators.undo())
+  },{ exactMatch: true })
+  //重做
+  useKeyPress(['ctrl.shift.z'],()=>{
+    if(!isActiveElement())return;
+    dispatch( ActionCreators.redo())
   })
 }
 export default useBindCanvasKeyPress;
