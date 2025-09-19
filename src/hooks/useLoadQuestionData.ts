@@ -16,9 +16,9 @@ function useLoadQuestionData(){
     })
    useEffect(()=>{
       if(!data)return
-      const{title='',componentList=[],desc='',js='',css=''}=data;
+      const{title='',componentList=[],desc='',js='',css='',isPublished=false}=data;
       dispatch(resetCompoents({selectedId:'',componentList,copidComponent:null}))
-      dispatch(resetPageInfo({title,desc,css,js}))
+      dispatch(resetPageInfo({title,desc,css,js,isPublished}))
    },[data])
 
 

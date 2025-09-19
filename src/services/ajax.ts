@@ -1,7 +1,6 @@
 import { message } from 'antd'
 import {getToken} from '../utils/user-token'
 import axios from 'axios'
-import { get } from 'http';
 
 const instance = axios.create({
   timeout: 10* 1000, 

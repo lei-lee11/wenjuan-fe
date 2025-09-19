@@ -40,8 +40,8 @@ const Trash:FC = () => {
     const tableColums=[
       {
         title:'问题',
-        dataIndex:'question',
-        key:'question'
+        dataIndex:'title',
+        key:'title'
       },
       {
         title:'是否发布',
@@ -56,8 +56,8 @@ const Trash:FC = () => {
       },
       {
         title:'创建时间',
-        dataIndex:'createdDate',
-        key:'createdDate'
+        dataIndex:'createdAt',
+        key:'createdAt'
       }
     ]
   return(

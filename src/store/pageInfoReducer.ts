@@ -4,12 +4,14 @@ export type PageInfoStateType={
   desc?:string;
   css?:string;
   js?:string;
+  isPublished:boolean;
 }
 const INIT_STATE:PageInfoStateType={
   title:'',
   desc:'',
   css:'',
-  js:''
+  js:'',
+  isPublished:false
 }
 export const pageInfoSlice=createSlice({
   name:'pageInfo',

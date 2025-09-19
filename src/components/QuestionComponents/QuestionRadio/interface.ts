@@ -9,6 +9,9 @@ export type QuestionRadioPropsType={
   onChange?:(newProps:QuestionRadioPropsType)=>void
   disabled?:boolean
 }
+export type QuestionRadioStatPropsType = {
+  stat:Array<{name:string;count:number}>
+}
 export const QuestionRadioDefaultProps:QuestionRadioPropsType= {
   title:'单选标题',
   isVertical:false,

@@ -4,19 +4,22 @@ import QuestionTitleConf,{ QuestionTitlePropsType } from "./QuestionTitle";
 import QuestionParagraphConf,{ QuestionParagraphPropsType } from "./QuestionParagraph";
 import QuestionInfoConf,{ QuestionInfoPropsType } from "./QuestionInfo";
 import QuestionTextAreaConf,{ QuestionTextAreaPropsType } from "./QuestionTextArea";
-import QuestionRadioConf,{ QuestionRadioPropsType } from "./QuestionRadio";
-import QuestionCheckboxConf,{ QuestionCheckboxPropsType } from "./QuestionCheckbox";
-//各个组件的type
+import QuestionRadioConf,{ QuestionRadioPropsType,QuestionRadioStatPropsType } from "./QuestionRadio";
+import QuestionCheckboxConf,{ QuestionCheckboxPropsType,QuestionCheckboxStatPropsType } from "./QuestionCheckbox";
+//各个组件的prop type
 export type ComponentPropsType=QuestionInputPropsType&QuestionTitlePropsType
                                 &QuestionParagraphPropsType&QuestionInfoPropsType
                                 &QuestionTextAreaPropsType&QuestionRadioPropsType
                                 &QuestionCheckboxPropsType;
+//各个组件的Stat type
+export type ComponentStatType=QuestionRadioStatPropsType&QuestionCheckboxStatPropsType
 //组件的配置
 export type ComponentInfoType={
   title:string;
   type:string;
   Component:FC <ComponentPropsType>
   PropComponent:FC <ComponentPropsType>
+  StatComponent?:FC <ComponentStatType>
   defaultProps:ComponentPropsType;
 }
 //全部组件配置的列表

@@ -1,6 +1,8 @@
 import React,{FC} from "react";
 import styles from './index.module.scss'
 import { useDispatch } from "react-redux";
+import  useGetPageInfo  from "../../../hooks/useGetPageInfo";
+import {useTitle} from 'ahooks'
 import { changeSelectedId } from "../../../store/componentsReducer";
 import useLoadQuestionData from "../../../hooks/useLoadQuestionData";
 import EditCanvas from "./EditCanvas";
@@ -8,6 +10,8 @@ import LeftPanel from "./LeftPanel";
 import RightPanel from "./RightPanel";
 import EditHeader from "./EditHeader";
 const Edit:FC = () => {
+  const {title}= useGetPageInfo()
+  useTitle(`编辑问卷-${title}`)
   useLoadQuestionData()
   const dispatch = useDispatch()
   function clearSelected(){

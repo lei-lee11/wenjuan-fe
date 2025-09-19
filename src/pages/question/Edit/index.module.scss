@@ -5,13 +5,12 @@
   background-color: #f0f2f5;
 }
 .content-wapper{ 
-  flex:auto;
+  
   padding:12px 0;
   overflow: hidden;
-  
-
 }
 .content{
+  
   margin:0 24px;
   display: flex;
   height: 100%;
@@ -43,6 +42,7 @@
     width: 300px;
     background-color: #fff;
     padding:0 12px;
+    overflow-y: auto;
   }
   
 }

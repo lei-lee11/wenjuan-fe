@@ -9,6 +9,9 @@ export type QuestionCheckboxPropsType={
   onChange?:(newProps:QuestionCheckboxPropsType)=>void
   disabled?:boolean
 }
+export type QuestionCheckboxStatPropsType = {
+  stat:Array<{name:string;count:number}>
+}
 export const QuestionCheckboxDefaultProps:QuestionCheckboxPropsType= {
   title:'多选标题',
   isVertical:false,
