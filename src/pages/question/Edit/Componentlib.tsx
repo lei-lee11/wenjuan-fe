@@ -9,7 +9,7 @@ const { Title } = Typography
 const Componentlib:FC=()=>{
   const dispatch=useDispatch()
 
-  function getComponent(c:ComponentInfoType){
+  function genComponent(c:ComponentInfoType){
     const {type,title,Component,defaultProps}=c;
       function handleClick(){
         dispatch(addComponent({fe_id:nanoid(),
@@ -35,7 +35,7 @@ const Componentlib:FC=()=>{
             <Title level={4}>{groupName}</Title>
             <div>
               {components.map(c=>{
-                return(getComponent(c))})}
+                return(genComponent(c))})}
             </div>
           </div>
         )

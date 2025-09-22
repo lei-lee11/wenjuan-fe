@@ -1,4 +1,4 @@
-import React from "react";
+import React,{lazy} from "react";
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import ManageLayout from "../layouts/ManageLayout";
@@ -9,9 +9,14 @@ import Login from "../pages/Login";
 import List from "../pages/manage/List";
 import Trash from "../pages/manage/Trash";
 import Star from "../pages/manage/Star";
-import Edit from "../pages/question/Edit";
 import Register from "../pages/Register"; 
-import Stat from "../pages/question/Stat";
+
+//体积过大，采用路由懒加载
+// import Stat from "../pages/question/Stat";
+// import Edit from "../pages/question/Edit";
+
+const Edit = lazy(()=>import("../pages/question/Edit"))
+const Stat = lazy(()=>import("../pages/question/Stat"))
 
 const router = createBrowserRouter([
   {

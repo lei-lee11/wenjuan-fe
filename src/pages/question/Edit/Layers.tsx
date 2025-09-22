@@ -36,8 +36,8 @@ const Layers:FC=()=>{
   function changeHidden(fe_id:string,isHidden:boolean){
     dispatch(HideComponent({fe_id,isHidden}))
   }
-  function changeLocked(){
-    dispatch(toggleSelectedComponentLock())
+  function changeLocked(fe_id:string){
+    dispatch(toggleSelectedComponentLock({fe_id}))
   }
   function handleDragEnd( oldIndex: number, newIndex: number ){
     console.log('oldIndex',oldIndex,'newIndex',newIndex)
@@ -71,6 +71,7 @@ const Layers:FC=()=>{
                       size='small'
                       shape='circle'
                       className={isHidden?styles.btn:''} 
+                      
                       icon={<EyeInvisibleOutlined/>} 
                       type={isHidden?'primary':'text'}
                       onClick={()=>changeHidden(fe_id,!isHidden)}/>
@@ -79,8 +80,9 @@ const Layers:FC=()=>{
                     shape='circle'
                     className={isLocked?styles.btn:''} 
                     icon={<LockOutlined/> } 
+                    
                     type={isLocked?'primary':'text'}
-                    onClick={changeLocked}/>
+                    onClick={()=>changeLocked(fe_id)}/>
                 </Space>            
               </div>
             </div>

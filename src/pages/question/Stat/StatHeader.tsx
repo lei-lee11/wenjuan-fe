@@ -1,4 +1,4 @@
-import React, { FC,useRef } from "react";
+import React, { FC,useMemo,useRef } from "react";
 import styles from "./StatHeader.module.scss";
 import  useGetPageInfo  from "../../../hooks/useGetPageInfo";
 import {QRCodeSVG} from 'qrcode.react'
@@ -24,10 +24,26 @@ const StatHeader: FC = () => {
 	return <Title>{title}</Title>;
 };
 
-
-  function LinkAndQRCodeElem ()  {
-    if(!isPublished) return
-    const url = `http://localhost:3000/question/${id}`   
+  
+  // function LinkAndQRCodeElem ()  {
+  //   if(!isPublished) return
+  //   const url = `http://localhost:3000/question/${id}`   
+  //   return (
+  //     <Space>
+  //       <Input value={url} style={{width:'300px'}} ref={urlInputRef} />
+  //       <Tooltip title="复制链接">
+  //         <Button icon={<CopyOutlined />} onClick={copy}/>
+  //       </Tooltip>
+  //       <Popover content={<QRCodeSVG value={url} size={150}/>} trigger="click"> 
+  //         <Button icon={<QrcodeOutlined />}></Button>
+  //       </Popover>
+  //     </Space>
+  //   ) 
+  // };
+ //使用useMemo缓存二维码组件
+ const LinkAndQRCodeElem =useMemo(()=>{
+   if(!isPublished) return
+    const url = `http://localhost:3000/question/${id}`  
     return (
       <Space>
         <Input value={url} style={{width:'300px'}} ref={urlInputRef} />
@@ -39,8 +55,7 @@ const StatHeader: FC = () => {
         </Popover>
       </Space>
     ) 
-  };
-
+ },[id,isPublished])
 	return (
 		<div className={styles["header-wapper"]}>
 			<div className={styles.header}>
@@ -61,7 +76,7 @@ const StatHeader: FC = () => {
 					
 				</div>
 				<div className={styles.main}>
-          {LinkAndQRCodeElem()}
+          {LinkAndQRCodeElem}
         </div>
 				<div className={styles.right}>
           <Button

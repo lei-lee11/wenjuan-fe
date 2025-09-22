@@ -25,7 +25,7 @@ const MainLayout:FC = () => {
           {!waitingUserData && <Outlet/>}         
         </Content>
       </Layout>
-    <Footer className={styles.footer}>footer</Footer>
+    <Footer className={styles.footer}>Lei问卷 &copy;2025-present.在线调研工具</Footer>
    </Layout>
   )
 }

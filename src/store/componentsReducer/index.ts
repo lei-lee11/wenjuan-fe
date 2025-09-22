@@ -140,9 +140,10 @@ export const componentSlice = createSlice({
       }
     },
     //锁定选中组件
-    toggleSelectedComponentLock(state:ComponentsStateType){
-      const {selectedId,componentList}=state;
-      const selectedComponent=componentList.find(c=>c.fe_id===selectedId);
+    toggleSelectedComponentLock(state:ComponentsStateType,action:PayloadAction<{fe_id:string}>){
+      const {componentList}=state;
+      const {fe_id}=action.payload;
+      const selectedComponent=componentList.find(c=>c.fe_id===fe_id);
       if(selectedComponent){
         selectedComponent.isLocked=!selectedComponent.isLocked;
       }

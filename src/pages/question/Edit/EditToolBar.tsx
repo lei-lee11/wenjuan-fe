@@ -41,7 +41,7 @@ const EditToolBar: FC = () => {
 		dispatch(PasteCopiedComponent());
 	}
 	function handleLock() {
-		dispatch(toggleSelectedComponentLock());
+		dispatch(toggleSelectedComponentLock({ fe_id: selectedId }));
 	}
   function handleUp(){
     dispatch(moveComponent({oldIndex:selectedIdIndex,newIndex:selectedIdIndex-1}));
