@@ -1,4 +1,4 @@
-import React,{lazy} from "react";
+import React, { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import ManageLayout from "../layouts/ManageLayout";
@@ -9,30 +9,29 @@ import Login from "../pages/Login";
 import List from "../pages/manage/List";
 import Trash from "../pages/manage/Trash";
 import Star from "../pages/manage/Star";
-import Register from "../pages/Register"; 
+import Register from "../pages/Register";
 
 //体积过大，采用路由懒加载
 // import Stat from "../pages/question/Stat";
 // import Edit from "../pages/question/Edit";
 
-const Edit = lazy(()=>import("../pages/question/Edit"))
-const Stat = lazy(()=>import("../pages/question/Stat"))
+const Edit = lazy(() => import("../pages/question/Edit"));
+const Stat = lazy(() => import("../pages/question/Stat"));
 
 const router = createBrowserRouter([
   {
-        path: "question",
-        element: <QuestionLayout />,
-        children: [
-          {
-            path: "edit/:id",
-            element: <Edit />
-          },
-          {
-            path: "stat/:id",
-            element: <Stat />
-          }
-
-        ]   
+    path: "question",
+    element: <QuestionLayout />,
+    children: [
+      {
+        path: "edit/:id",
+        element: <Edit />,
+      },
+      {
+        path: "stat/:id",
+        element: <Stat />,
+      },
+    ],
   },
   {
     path: "/",
@@ -40,15 +39,15 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Home />
+        element: <Home />,
       },
       {
         path: "login",
-        element: <Login />
+        element: <Login />,
       },
       {
         path: "register",
-        element: <Register />
+        element: <Register />,
       },
       {
         path: "manage",
@@ -56,35 +55,34 @@ const router = createBrowserRouter([
         children: [
           {
             path: "list",
-            element: <List />
+            element: <List />,
           },
-            {
+          {
             path: "trash",
-            element: <Trash />
+            element: <Trash />,
           },
           {
             path: "star",
-            element: <Star />
-          }
-        
-        ]
+            element: <Star />,
+          },
+        ],
       },
       {
         path: "*",
-        element: <NotFound />
-      }
-    ]
-  }
-])
-export default router
+        element: <NotFound />,
+      },
+    ],
+  },
+]);
+export default router;
 //将上述路由地址用变量标注
-export const LOGIN_PATH = "/login"
-export const HOME_PATH = "/"
-export const REGISTER_PATH = "/register"
-export const MANAGE_PATH = "/manage"
-export const LIST_PATH = "/manage/list"
-export const TRASH_PATH = "/manage/trash"
-export const STAR_PATH = "/manage/staR"
-export const QUESTION_STAT_PATH = "/question/stat"
-export const QUESTION_EDIT_PATH = "/question/edit"
-export const QUESTION_PATH = "/question"
+export const LOGIN_PATH = "/login";
+export const HOME_PATH = "/";
+export const REGISTER_PATH = "/register";
+export const MANAGE_PATH = "/manage";
+export const LIST_PATH = "/manage/list";
+export const TRASH_PATH = "/manage/trash";
+export const STAR_PATH = "/manage/staR";
+export const QUESTION_STAT_PATH = "/question/stat";
+export const QUESTION_EDIT_PATH = "/question/edit";
+export const QUESTION_PATH = "/question";

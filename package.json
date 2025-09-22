@@ -25,7 +25,6 @@
     "antd": "^5.27.1",
     "axios": "^1.11.0",
     "chart.js": "^4.5.0",
-    "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "lodash.clonedeep": "^4.5.0",
     "mockjs": "^1.1.0",
@@ -45,11 +44,16 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "craco build",
-    "test": "craco test",
-    "eject": "react-scripts eject",
-    "analyze": "source-map-explorer 'build/static/js/*.js'"
+   "start": "craco start",
+  "build": "craco build",
+  "test": "craco test --watchAll=false",
+  "eject": "react-scripts eject",
+  "lint": "eslint src/**/*.{js,ts,jsx,tsx}",
+  "format": "prettier --write \"src/**/*.{js,ts,jsx,tsx}\"",
+  "prepare": "husky install",
+  "analyze": "source-map-explorer 'build/static/js/*.js'",
+  "storybook": "start-storybook -p 6006 -s public",
+  "build-storybook": "build-storybook -s public"
   },
   "eslintConfig": {
     "extends": [
@@ -72,6 +76,7 @@
   "devDependencies": {
     "@craco/craco": "^7.1.0",
     "@types/lodash": "^4.17.20",
-    "@types/mockjs": "^1.0.10"
+    "@types/mockjs": "^1.0.10",
+    "husky": "^9.1.7"
   }
 }

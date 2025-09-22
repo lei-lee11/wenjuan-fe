@@ -1,12 +1,10 @@
-import React from 'react';
-import { RouterProvider } from 'react-router-dom';
-import './App.css'
-import router from './router';
-import 'antd/dist/reset.css'
+import React from "react";
+import { RouterProvider } from "react-router-dom";
+import "./App.css";
+import router from "./router";
+import "antd/dist/reset.css";
 function App() {
-  return (
-    <RouterProvider router={router} />
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;

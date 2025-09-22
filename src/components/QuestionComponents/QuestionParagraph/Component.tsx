@@ -1,17 +1,30 @@
-import React, {FC} from 'react'
-import { Typography } from 'antd';
-import {QuestionParagraphDefaultProps,QuestionParagraphPropsType} from './interface'
+import React, { FC } from "react";
+import { Typography } from "antd";
+import {
+  QuestionParagraphDefaultProps,
+  QuestionParagraphPropsType,
+} from "./interface";
 
-const {Paragraph}=Typography
-const QuestionParagraph:FC <QuestionParagraphPropsType>= (props:QuestionParagraphPropsType) => { 
-  const{text='',isCenter}={...QuestionParagraphDefaultProps,...props};
-  const textList = text.split('\n');
+const { Paragraph } = Typography;
+const QuestionParagraph: FC<QuestionParagraphPropsType> = (
+  props: QuestionParagraphPropsType,
+) => {
+  const { text = "", isCenter } = {
+    ...QuestionParagraphDefaultProps,
+    ...props,
+  };
+  const textList = text.split("\n");
   return (
-      <Paragraph style={{textAlign:isCenter?'center':'start',marginBottom:0}} >
-        {
-          textList.map((item,index)=><span key={index}>{index>0&&<br/>} {item}</span>)
-        }
-      </Paragraph>
-  )
-}
-export default QuestionParagraph
+    <Paragraph
+      data-testid="paragraph-container"
+      style={{ textAlign: isCenter ? "center" : "start", marginBottom: 0 }}
+    >
+      {textList.map((item, index) => (
+        <span key={index}>
+          {index > 0 && <br />} {item}
+        </span>
+      ))}
+    </Paragraph>
+  );
+};
+export default QuestionParagraph;
