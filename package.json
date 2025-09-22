@@ -44,21 +44,22 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-   "start": "craco start",
-  "build": "craco build",
-  "test": "craco test --watchAll=false",
-  "eject": "react-scripts eject",
-  "lint": "eslint src/**/*.{js,ts,jsx,tsx}",
-  "format": "prettier --write \"src/**/*.{js,ts,jsx,tsx}\"",
-  "prepare": "husky install",
-  "analyze": "source-map-explorer 'build/static/js/*.js'",
-  "storybook": "start-storybook -p 6006 -s public",
-  "build-storybook": "build-storybook -s public"
+    "start": "craco start",
+    "build": "craco build",
+    "test": "craco test --watchAll=false",
+    "eject": "react-scripts eject",
+    "lint": "eslint src/**/*.{js,ts,jsx,tsx}",
+    "format": "prettier --write \"src/**/*.{js,ts,jsx,tsx}\"",
+    "prepare": "husky install",
+    "analyze": "source-map-explorer 'build/static/js/*.js'",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
-      "react-app/jest"
+      "react-app/jest",
+      "plugin:storybook/recommended"
     ]
   },
   "browserslist": {
@@ -75,8 +76,16 @@
   },
   "devDependencies": {
     "@craco/craco": "^7.1.0",
+    "@storybook/addon-docs": "^9.1.7",
+    "@storybook/addon-onboarding": "^9.1.7",
+    "@storybook/preset-create-react-app": "^9.1.7",
+    "@storybook/react-webpack5": "^9.1.7",
     "@types/lodash": "^4.17.20",
     "@types/mockjs": "^1.0.10",
-    "husky": "^9.1.7"
+    "eslint-plugin-storybook": "^9.1.7",
+    "husky": "^9.1.7",
+    "prop-types": "^15.8.1",
+    "storybook": "^9.1.7",
+    "webpack": "^5.101.3"
   }
 }
