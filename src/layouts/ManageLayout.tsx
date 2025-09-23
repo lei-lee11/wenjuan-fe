@@ -1,19 +1,14 @@
-import React, { FC } from "react";
-import { Outlet } from "react-router-dom";
-import { Button, Space, Divider, message } from "antd";
-import {
-  EditOutlined,
-  FileTextOutlined,
-  StarOutlined,
-  DeleteOutlined,
-} from "@ant-design/icons";
-import styles from "./ManageLayout.module.scss";
-import { useRequest } from "ahooks";
-import { useNavigate, useLocation } from "react-router-dom";
-import { createQuestionService } from "../services/question";
+import React, { FC } from 'react'
+import { Outlet } from 'react-router-dom'
+import { Button, Space, Divider, message } from 'antd'
+import { EditOutlined, FileTextOutlined, StarOutlined, DeleteOutlined } from '@ant-design/icons'
+import styles from './ManageLayout.module.scss'
+import { useRequest } from 'ahooks'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { createQuestionService } from '../services/question'
 const ManageLayout: FC = () => {
-  const { pathname } = useLocation();
-  const nav = useNavigate();
+  const { pathname } = useLocation()
+  const nav = useNavigate()
   //   const [loading,setloading]=useState(false);
   // async function handleCreate(){
   //       setloading(true);
@@ -28,16 +23,16 @@ const ManageLayout: FC = () => {
   const { loading, run: handleCreate } = useRequest(createQuestionService, {
     manual: true,
     onSuccess(reuslt) {
-      nav(`/question/edit/${reuslt.id}`);
-      message.success("创建成功");
+      nav(`/question/edit/${reuslt.id}`)
+      message.success('创建成功')
     },
-  });
+  })
 
   return (
     <>
       <div className={styles.container}>
         <div className={styles.left}>
-          <Space direction="vertical" style={{ marginTop: "70px" }}>
+          <Space direction="vertical" style={{ marginTop: '70px' }}>
             <Button
               type="primary"
               size="large"
@@ -47,27 +42,27 @@ const ManageLayout: FC = () => {
             >
               创建问卷
             </Button>
-            <Divider size={"small"} />
+            <Divider size={'small'} />
             <Button
-              type={pathname.startsWith("/manage/list") ? "default" : "text"}
+              type={pathname.startsWith('/manage/list') ? 'default' : 'text'}
               size="large"
-              onClick={() => nav("/manage/list")}
+              onClick={() => nav('/manage/list')}
               icon={<FileTextOutlined />}
             >
               我的问卷
             </Button>
             <Button
-              type={pathname.startsWith("/manage/star") ? "default" : "text"}
+              type={pathname.startsWith('/manage/star') ? 'default' : 'text'}
               size="large"
-              onClick={() => nav("/manage/star")}
+              onClick={() => nav('/manage/star')}
               icon={<StarOutlined />}
             >
               星标问卷
             </Button>
             <Button
-              type={pathname.startsWith("/manage/trash") ? "default" : "text"}
+              type={pathname.startsWith('/manage/trash') ? 'default' : 'text'}
               size="large"
-              onClick={() => nav("/manage/trash")}
+              onClick={() => nav('/manage/trash')}
               icon={<DeleteOutlined />}
             >
               回收站
@@ -79,6 +74,6 @@ const ManageLayout: FC = () => {
         </div>
       </div>
     </>
-  );
-};
-export default ManageLayout;
+  )
+}
+export default ManageLayout

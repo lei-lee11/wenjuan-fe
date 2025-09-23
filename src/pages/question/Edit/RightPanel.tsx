@@ -1,29 +1,29 @@
-import { FC, useEffect, useState } from "react";
-import { Tabs } from "antd";
-import type { TabsProps } from "antd";
-import ComponentProp from "./ComponentProp";
-import PageSetting from "./PageSetting";
-import useGetComponentInfo from "../../../hooks/useGetComponentInfo";
-import { FileTextOutlined, SettingOutlined } from "@ant-design/icons";
+import { FC, useEffect, useState } from 'react'
+import { Tabs } from 'antd'
+import type { TabsProps } from 'antd'
+import ComponentProp from './ComponentProp'
+import PageSetting from './PageSetting'
+import useGetComponentInfo from '../../../hooks/useGetComponentInfo'
+import { FileTextOutlined, SettingOutlined } from '@ant-design/icons'
 
 enum TabKey {
-  prop = "prop",
-  setting = "setting",
+  prop = 'prop',
+  setting = 'setting',
 }
 const RightPanel: FC = () => {
-  const [activeKey, setActiveKey] = useState(TabKey.prop);
-  const { selectedId } = useGetComponentInfo();
+  const [activeKey, setActiveKey] = useState(TabKey.prop)
+  const { selectedId } = useGetComponentInfo()
   useEffect(() => {
     if (selectedId) {
-      setActiveKey(TabKey.prop);
+      setActiveKey(TabKey.prop)
     } else {
-      setActiveKey(TabKey.setting);
+      setActiveKey(TabKey.setting)
     }
-  }, [selectedId]);
+  }, [selectedId])
   const handleTabChange = (key: string) => {
-    setActiveKey(key as TabKey);
-  };
-  const tabItems: TabsProps["items"] = [
+    setActiveKey(key as TabKey)
+  }
+  const tabItems: TabsProps['items'] = [
     {
       key: TabKey.prop,
       label: (
@@ -44,12 +44,12 @@ const RightPanel: FC = () => {
       ),
       children: <PageSetting />,
     },
-  ];
+  ]
 
   return (
     <div>
       <Tabs activeKey={activeKey} items={tabItems} onChange={handleTabChange} />
     </div>
-  );
-};
-export default RightPanel;
+  )
+}
+export default RightPanel

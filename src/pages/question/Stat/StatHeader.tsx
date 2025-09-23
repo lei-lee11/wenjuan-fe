@@ -1,37 +1,28 @@
-import React, { FC, useMemo, useRef } from "react";
-import styles from "./StatHeader.module.scss";
-import useGetPageInfo from "../../../hooks/useGetPageInfo";
-import { QRCodeSVG } from "qrcode.react";
-import {
-  Button,
-  Typography,
-  Space,
-  Input,
-  Tooltip,
-  InputRef,
-  message,
-  Popover,
-} from "antd";
-import { useNavigate, useParams } from "react-router-dom";
-import { LeftOutlined, CopyOutlined, QrcodeOutlined } from "@ant-design/icons";
+import React, { FC, useMemo, useRef } from 'react'
+import styles from './StatHeader.module.scss'
+import useGetPageInfo from '../../../hooks/useGetPageInfo'
+import { QRCodeSVG } from 'qrcode.react'
+import { Button, Typography, Space, Input, Tooltip, InputRef, message, Popover } from 'antd'
+import { useNavigate, useParams } from 'react-router-dom'
+import { LeftOutlined, CopyOutlined, QrcodeOutlined } from '@ant-design/icons'
 
-const { Title } = Typography;
+const { Title } = Typography
 const StatHeader: FC = () => {
-  const nav = useNavigate();
-  const { title, isPublished } = useGetPageInfo();
-  const { id } = useParams();
-  const urlInputRef = useRef<InputRef>(null);
+  const nav = useNavigate()
+  const { title, isPublished } = useGetPageInfo()
+  const { id } = useParams()
+  const urlInputRef = useRef<InputRef>(null)
   function copy() {
-    const elem = urlInputRef.current;
-    if (elem === null) return;
-    elem.select();
-    document.execCommand("copy");
-    message.success("复制成功");
+    const elem = urlInputRef.current
+    if (elem === null) return
+    elem.select()
+    document.execCommand('copy')
+    message.success('复制成功')
   }
   //标题
   const TitleElem: FC = () => {
-    return <Title>{title}</Title>;
-  };
+    return <Title>{title}</Title>
+  }
 
   // function LinkAndQRCodeElem ()  {
   //   if(!isPublished) return
@@ -50,11 +41,11 @@ const StatHeader: FC = () => {
   // };
   //使用useMemo缓存二维码组件
   const LinkAndQRCodeElem = useMemo(() => {
-    if (!isPublished) return;
-    const url = `http://localhost:3000/question/${id}`;
+    if (!isPublished) return
+    const url = `http://localhost:3000/question/${id}`
     return (
       <Space>
-        <Input value={url} style={{ width: "300px" }} ref={urlInputRef} />
+        <Input value={url} style={{ width: '300px' }} ref={urlInputRef} />
         <Tooltip title="复制链接">
           <Button icon={<CopyOutlined />} onClick={copy} />
         </Tooltip>
@@ -62,10 +53,10 @@ const StatHeader: FC = () => {
           <Button icon={<QrcodeOutlined />}></Button>
         </Popover>
       </Space>
-    );
-  }, [id, isPublished]);
+    )
+  }, [id, isPublished])
   return (
-    <div className={styles["header-wapper"]}>
+    <div className={styles['header-wapper']}>
       <div className={styles.header}>
         <div className={styles.left}>
           <Space>
@@ -74,7 +65,7 @@ const StatHeader: FC = () => {
               type="link"
               icon={<LeftOutlined />}
               onClick={() => {
-                nav(-1);
+                nav(-1)
               }}
             >
               返回
@@ -87,7 +78,7 @@ const StatHeader: FC = () => {
           <Button
             type="primary"
             onClick={() => {
-              nav(`/question/edit/${id}`);
+              nav(`/question/edit/${id}`)
             }}
           >
             编辑问卷
@@ -95,6 +86,6 @@ const StatHeader: FC = () => {
         </div>
       </div>
     </div>
-  );
-};
-export default StatHeader;
+  )
+}
+export default StatHeader

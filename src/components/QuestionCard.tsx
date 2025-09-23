@@ -1,97 +1,87 @@
-import React, { FC, useState } from "react";
-import styles from "./QuestionCard.module.scss";
-import { Button, Space, Divider, Tag, Popconfirm, message } from "antd";
-import { useNavigate, Link } from "react-router-dom";
-import { useRequest } from "ahooks";
-import {
-  updateQuestionService,
-  duplicationQuestionService,
-} from "../services/question";
+import React, { FC, useState } from 'react'
+import styles from './QuestionCard.module.scss'
+import { Button, Space, Divider, Tag, Popconfirm, message } from 'antd'
+import { useNavigate, Link } from 'react-router-dom'
+import { useRequest } from 'ahooks'
+import { updateQuestionService, duplicationQuestionService } from '../services/question'
 import {
   EditOutlined,
   LineChartOutlined,
   CopyOutlined,
   DeleteOutlined,
   StarOutlined,
-} from "@ant-design/icons";
+} from '@ant-design/icons'
 export type PropsType = {
-  _id: string;
-  title: string;
-  ispublished: boolean;
-  isStar: boolean;
-  answerCount: number;
-  createdDate: string;
-};
+  _id: string
+  title: string
+  ispublished: boolean
+  isStar: boolean
+  answerCount: number
+  createdDate: string
+}
 const QuestionCard: FC<PropsType> = (props: PropsType) => {
-  const { _id, title, ispublished, isStar, answerCount, createdDate } = props;
-  const nav = useNavigate();
-  const [isStarState, setIsStarState] = useState(isStar);
-  const [isDeleteState, setIsDeleteState] = useState(false);
+  const { _id, title, ispublished, isStar, answerCount, createdDate } = props
+  const nav = useNavigate()
+  const [isStarState, setIsStarState] = useState(isStar)
+  const [isDeleteState, setIsDeleteState] = useState(false)
   //标星
   const { run: updateIsStar, loading: loadingIsStar } = useRequest(
     async () => {
-      await updateQuestionService(_id, { isStar: !isStar });
+      await updateQuestionService(_id, { isStar: !isStar })
     },
     {
       manual: true,
       onSuccess() {
-        message.success("标星成功");
-        setIsStarState(!isStarState);
+        message.success('标星成功')
+        setIsStarState(!isStarState)
       },
-    },
-  );
+    }
+  )
   //复制问卷
-  const { run: duplicateQuestion, loading: loadingDuplicateQuestion } =
-    useRequest(
-      async () => {
-        await duplicationQuestionService(_id);
-        nav(`/question/edit/${_id}`);
-      },
-      {
-        manual: true,
-      },
-    );
+  const { run: duplicateQuestion, loading: loadingDuplicateQuestion } = useRequest(
+    async () => {
+      await duplicationQuestionService(_id)
+      nav(`/question/edit/${_id}`)
+    },
+    {
+      manual: true,
+    }
+  )
   //删除问卷
   const { run: deleteQuestion, loading: loadingDeleteQuestion } = useRequest(
     async () => {
-      await updateQuestionService(_id, { isDelete: true });
+      await updateQuestionService(_id, { isDelete: true })
     },
     {
       manual: true,
       onSuccess() {
-        message.success("删除成功");
-        setIsDeleteState(true);
+        message.success('删除成功')
+        setIsDeleteState(true)
       },
-    },
-  );
-  if (isDeleteState) return null;
+    }
+  )
+  if (isDeleteState) return null
   return (
     <div className={styles.container}>
       <div className={styles.title}>
         <div className={styles.left}>
-          <Link
-            to={ispublished ? `/question/stat/${_id}` : `/question/edit/${_id}`}
-          >
+          <Link to={ispublished ? `/question/stat/${_id}` : `/question/edit/${_id}`}>
             <Space>
-              {isStarState && <StarOutlined style={{ color: "red" }} />}
+              {isStarState && <StarOutlined style={{ color: 'red' }} />}
               {title}
             </Space>
           </Link>
         </div>
         <div className={styles.right}>
           <Space>
-            {ispublished ? (
-              <Tag color="processing">已发布</Tag>
-            ) : (
-              <Tag>未发布</Tag>
-            )}
+            {ispublished ? <Tag color="processing">已发布</Tag> : <Tag>未发布</Tag>}
             <span>答卷:{answerCount}</span>
             <span>{createdDate}</span>
           </Space>
         </div>
       </div>
-      <Divider style={{ margin: "12px 0" }} />
-      <div className={styles["button-container"]}>
+      <Divider style={{ margin: '12px 0' }} />
+      <div className={styles['button-container']}>
         <div className={styles.left}>
           <Space>
             <Button
@@ -122,7 +112,7 @@ const QuestionCard: FC<PropsType> = (props: PropsType) => {
               onClick={updateIsStar}
               disabled={loadingIsStar}
             >
-              {isStarState ? "取消标星" : "标星"}
+              {isStarState ? '取消标星' : '标星'}
             </Button>
             <Popconfirm
               title="确定复制该问卷？"
@@ -150,6 +140,6 @@ const QuestionCard: FC<PropsType> = (props: PropsType) => {
         </div>
       </div>
     </div>
-  );
-};
-export default QuestionCard;
+  )
+}
+export default QuestionCard

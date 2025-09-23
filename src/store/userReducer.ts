@@ -1,21 +1,21 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 export type UserStateType = {
-  username: string;
-  nickname: string;
-};
+  username: string
+  nickname: string
+}
 const INIT_STATE: UserStateType = {
-  username: "",
-  nickname: "",
-};
+  username: '',
+  nickname: '',
+}
 export const userSlice = createSlice({
-  name: "user",
+  name: 'user',
   initialState: INIT_STATE,
   reducers: {
     loginReducer(state: UserStateType, action: PayloadAction<UserStateType>) {
-      return action.payload;
+      return action.payload
     },
     logoutReducer: () => INIT_STATE,
   },
-});
-export const { loginReducer, logoutReducer } = userSlice.actions;
-export default userSlice.reducer;
+})
+export const { loginReducer, logoutReducer } = userSlice.actions
+export default userSlice.reducer

@@ -1,20 +1,18 @@
-import { FC, useEffect } from "react";
-import { QuestionInfoPropsType, QuestionInfoDefaultProps } from "./interface";
-import { Form, Input } from "antd";
+import { FC, useEffect } from 'react'
+import { QuestionInfoPropsType, QuestionInfoDefaultProps } from './interface'
+import { Form, Input } from 'antd'
 
-const PropComponent: FC<QuestionInfoPropsType> = (
-  props: QuestionInfoPropsType,
-) => {
-  const { title = "", desc = "", onChange, disabled } = props;
-  const [form] = Form.useForm();
+const PropComponent: FC<QuestionInfoPropsType> = (props: QuestionInfoPropsType) => {
+  const { title = '', desc = '', onChange, disabled } = props
+  const [form] = Form.useForm()
   const handleValueChange = () => {
     if (onChange) {
-      onChange(form.getFieldsValue());
+      onChange(form.getFieldsValue())
     }
-  };
+  }
   useEffect(() => {
-    form.setFieldsValue({ title, desc });
-  }, [title, desc]);
+    form.setFieldsValue({ title, desc })
+  }, [title, desc])
   return (
     <div>
       <Form
@@ -32,6 +30,6 @@ const PropComponent: FC<QuestionInfoPropsType> = (
         </Form.Item>
       </Form>
     </div>
-  );
-};
-export default PropComponent;
+  )
+}
+export default PropComponent

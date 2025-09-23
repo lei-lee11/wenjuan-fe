@@ -1,20 +1,18 @@
-import React, { FC, useEffect } from "react";
-import { Form, Input } from "antd";
-import { QuestionTextAreaPropsType } from "./interface";
-const PropComponent: FC<QuestionTextAreaPropsType> = (
-  props: QuestionTextAreaPropsType,
-) => {
-  const { title, placeholder, onChange, disabled } = props;
-  const [form] = Form.useForm();
-  const { TextArea } = Input;
+import React, { FC, useEffect } from 'react'
+import { Form, Input } from 'antd'
+import { QuestionTextAreaPropsType } from './interface'
+const PropComponent: FC<QuestionTextAreaPropsType> = (props: QuestionTextAreaPropsType) => {
+  const { title, placeholder, onChange, disabled } = props
+  const [form] = Form.useForm()
+  const { TextArea } = Input
   function handleValueChange() {
     if (onChange) {
-      onChange(form.getFieldsValue());
+      onChange(form.getFieldsValue())
     }
   }
   useEffect(() => {
-    form.setFieldsValue({ title, placeholder });
-  }, [title, placeholder]);
+    form.setFieldsValue({ title, placeholder })
+  }, [title, placeholder])
   return (
     <div>
       <Form
@@ -32,6 +30,6 @@ const PropComponent: FC<QuestionTextAreaPropsType> = (
         </Form.Item>
       </Form>
     </div>
-  );
-};
-export default PropComponent;
+  )
+}
+export default PropComponent

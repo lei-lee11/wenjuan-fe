@@ -1,8 +1,8 @@
-import Mock from "mockjs";
+import Mock from 'mockjs'
 
-Mock.mock("/api/test", "get", () => {
+Mock.mock('/api/test', 'get', () => {
   return {
     error: 0,
-    data: "hello world",
-  };
-});
+    data: 'hello world',
+  }
+})

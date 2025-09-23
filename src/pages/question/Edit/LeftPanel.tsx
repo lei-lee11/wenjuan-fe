@@ -1,13 +1,13 @@
-import { FC } from "react";
-import { Tabs } from "antd";
-import type { TabsProps } from "antd";
-import Componentlib from "./Componentlib";
-import Layers from "./Layers";
-import { AppstoreAddOutlined, BarsOutlined } from "@ant-design/icons";
+import { FC } from 'react'
+import { Tabs } from 'antd'
+import type { TabsProps } from 'antd'
+import Componentlib from './Componentlib'
+import Layers from './Layers'
+import { AppstoreAddOutlined, BarsOutlined } from '@ant-design/icons'
 const LeftPanel: FC = () => {
-  const tabItems: TabsProps["items"] = [
+  const tabItems: TabsProps['items'] = [
     {
-      key: "componentlib",
+      key: 'componentlib',
       label: (
         <span>
           <AppstoreAddOutlined />
@@ -17,7 +17,7 @@ const LeftPanel: FC = () => {
       children: <Componentlib />,
     },
     {
-      key: "layers",
+      key: 'layers',
       label: (
         <span>
           <BarsOutlined />
@@ -26,12 +26,12 @@ const LeftPanel: FC = () => {
       ),
       children: <Layers />,
     },
-  ];
+  ]
 
   return (
     <div>
       <Tabs defaultActiveKey="componentlib" items={tabItems} />
     </div>
-  );
-};
-export default LeftPanel;
+  )
+}
+export default LeftPanel

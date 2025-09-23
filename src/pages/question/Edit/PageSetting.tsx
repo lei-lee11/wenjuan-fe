@@ -1,17 +1,17 @@
-import React, { FC, useEffect } from "react";
-import useGetPageInfo from "../../../hooks/useGetPageInfo";
-import { Form, Input } from "antd";
-import { useDispatch } from "react-redux";
-import { resetPageInfo } from "../../../store/pageInfoReducer";
+import React, { FC, useEffect } from 'react'
+import useGetPageInfo from '../../../hooks/useGetPageInfo'
+import { Form, Input } from 'antd'
+import { useDispatch } from 'react-redux'
+import { resetPageInfo } from '../../../store/pageInfoReducer'
 const PageSetting: FC = () => {
-  const { title = "", desc = "", js = "", css = "" } = useGetPageInfo();
-  const dispatch = useDispatch();
-  const [form] = Form.useForm();
+  const { title = '', desc = '', js = '', css = '' } = useGetPageInfo()
+  const dispatch = useDispatch()
+  const [form] = Form.useForm()
   useEffect(() => {
-    form.setFieldsValue({ title, desc, js, css });
-  }, [title, desc, js, css]);
+    form.setFieldsValue({ title, desc, js, css })
+  }, [title, desc, js, css])
   function handleValueChange() {
-    dispatch(resetPageInfo(form.getFieldsValue()));
+    dispatch(resetPageInfo(form.getFieldsValue()))
   }
   return (
     <Form
@@ -33,6 +33,6 @@ const PageSetting: FC = () => {
         <Input.TextArea placeholder="请输入CSS" />
       </Form.Item>
     </Form>
-  );
-};
-export default PageSetting;
+  )
+}
+export default PageSetting

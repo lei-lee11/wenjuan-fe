@@ -1,29 +1,29 @@
-import useGetUseInfo from "../hooks/useGetUserInfo";
-import { useLocation, useNavigate } from "react-router-dom";
-import { LOGIN_PATH, REGISTER_PATH, LIST_PATH, HOME_PATH } from "../router";
-import { useEffect } from "react";
+import useGetUseInfo from '../hooks/useGetUserInfo'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { LOGIN_PATH, REGISTER_PATH, LIST_PATH, HOME_PATH } from '../router'
+import { useEffect } from 'react'
 function useNavPage(waitingUserData: boolean) {
-  const { username } = useGetUseInfo();
-  const { pathname } = useLocation();
-  const nav = useNavigate();
+  const { username } = useGetUseInfo()
+  const { pathname } = useLocation()
+  const nav = useNavigate()
   useEffect(() => {
     if (waitingUserData) {
       // 等待数据加载完成
-      return;
+      return
     }
     if (username) {
       // 已登录
       if ([LOGIN_PATH, REGISTER_PATH].includes(pathname)) {
-        nav(LIST_PATH);
+        nav(LIST_PATH)
       }
-      return;
+      return
     }
     //未登录
     if ([LOGIN_PATH, HOME_PATH, REGISTER_PATH].includes(pathname)) {
-      return;
+      return
     } else {
-      nav(LOGIN_PATH);
+      nav(LOGIN_PATH)
     }
-  }, [username, pathname, waitingUserData]);
+  }, [username, pathname, waitingUserData])
 }
-export default useNavPage;
+export default useNavPage

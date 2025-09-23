@@ -1,28 +1,28 @@
-import React, { FC, useState, useEffect } from "react";
-import { Pagination } from "antd";
-import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
+import React, { FC, useState, useEffect } from 'react'
+import { Pagination } from 'antd'
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 type PropsType = {
-  total: number;
-};
+  total: number
+}
 const ListPage: FC<PropsType> = (props: PropsType) => {
-  const nav = useNavigate();
-  const { pathname } = useLocation();
-  const [searchParams] = useSearchParams();
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const nav = useNavigate()
+  const { pathname } = useLocation()
+  const [searchParams] = useSearchParams()
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
   useEffect(() => {
-    const page = Number(searchParams.get("page")) || 1;
-    setPage(page);
-    const pageSize = Number(searchParams.get("pageSize")) || 10;
-    setPageSize(pageSize);
-  }, [searchParams]);
+    const page = Number(searchParams.get('page')) || 1
+    setPage(page)
+    const pageSize = Number(searchParams.get('pageSize')) || 10
+    setPageSize(pageSize)
+  }, [searchParams])
   function onChange(page: number, pageSize: number) {
-    searchParams.set("page", page.toString());
-    searchParams.set("pageSize", pageSize.toString());
+    searchParams.set('page', page.toString())
+    searchParams.set('pageSize', pageSize.toString())
     nav({
       pathname,
       search: searchParams.toString(),
-    });
+    })
   }
   return (
     <div>
@@ -34,6 +34,6 @@ const ListPage: FC<PropsType> = (props: PropsType) => {
         onChange={onChange}
       />
     </div>
-  );
-};
-export default ListPage;
+  )
+}
+export default ListPage

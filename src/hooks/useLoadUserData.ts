@@ -1,30 +1,30 @@
-import { useEffect, useState } from "react";
-import { useRequest } from "ahooks";
-import { useDispatch } from "react-redux";
-import { loginReducer } from "../store/userReducer";
-import { getUserInfoService } from "../services/user";
-import useGetUserInfo from "../hooks/useGetUserInfo";
+import { useEffect, useState } from 'react'
+import { useRequest } from 'ahooks'
+import { useDispatch } from 'react-redux'
+import { loginReducer } from '../store/userReducer'
+import { getUserInfoService } from '../services/user'
+import useGetUserInfo from '../hooks/useGetUserInfo'
 function useLoadUserData() {
-  const [waitingUserData, setWaitingUserData] = useState<boolean>(true);
-  const dispatch = useDispatch();
+  const [waitingUserData, setWaitingUserData] = useState<boolean>(true)
+  const dispatch = useDispatch()
   const { run } = useRequest(getUserInfoService, {
     manual: true,
     onSuccess(result) {
-      const { username, nickname } = result;
-      dispatch(loginReducer({ username, nickname }));
+      const { username, nickname } = result
+      dispatch(loginReducer({ username, nickname }))
     },
     onFinally() {
-      setWaitingUserData(false);
+      setWaitingUserData(false)
     },
-  });
-  const { username } = useGetUserInfo();
+  })
+  const { username } = useGetUserInfo()
   useEffect(() => {
     if (username) {
-      setWaitingUserData(false);
-      return;
+      setWaitingUserData(false)
+      return
     }
-    run();
-  }, [username]);
-  return { waitingUserData };
+    run()
+  }, [username])
+  return { waitingUserData }
 }
-export default useLoadUserData;
+export default useLoadUserData

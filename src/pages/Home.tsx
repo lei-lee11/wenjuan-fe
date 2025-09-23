@@ -1,12 +1,12 @@
-import React, { FC, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { Button, Typography } from "antd";
-import { LIST_PATH } from "../router/index";
-import styles from "./Home.module.scss";
+import React, { FC, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Button, Typography } from 'antd'
+import { LIST_PATH } from '../router/index'
+import styles from './Home.module.scss'
 
 const Home: FC = () => {
-  const { Title, Paragraph } = Typography;
-  const navigate = useNavigate();
+  const { Title, Paragraph } = Typography
+  const navigate = useNavigate()
   return (
     <div className={styles.container}>
       <div className={styles.info}>
@@ -19,6 +19,6 @@ const Home: FC = () => {
         </Button>
       </div>
     </div>
-  );
-};
-export default Home;
+  )
+}
+export default Home

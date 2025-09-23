@@ -1,9 +1,9 @@
-import React, { FC } from "react";
-import { Button, Result } from "antd";
-import { useNavigate } from "react-router-dom";
-import { HOME_PATH } from "../router";
+import React, { FC } from 'react'
+import { Button, Result } from 'antd'
+import { useNavigate } from 'react-router-dom'
+import { HOME_PATH } from '../router'
 const Register: FC = () => {
-  const nav = useNavigate();
+  const nav = useNavigate()
   return (
     <div>
       <Result
@@ -17,6 +17,6 @@ const Register: FC = () => {
         }
       />
     </div>
-  );
-};
-export default Register;
+  )
+}
+export default Register

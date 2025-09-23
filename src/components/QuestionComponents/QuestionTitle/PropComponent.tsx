@@ -1,19 +1,17 @@
-import React, { FC, useEffect } from "react";
-import { Checkbox, Form, Input, Select } from "antd";
-import { QuestionTitlePropsType } from "./interface";
-const PropComponent: FC<QuestionTitlePropsType> = (
-  props: QuestionTitlePropsType,
-) => {
-  const { text, level, isCenter, onChange, disabled } = props;
-  const [form] = Form.useForm();
+import React, { FC, useEffect } from 'react'
+import { Checkbox, Form, Input, Select } from 'antd'
+import { QuestionTitlePropsType } from './interface'
+const PropComponent: FC<QuestionTitlePropsType> = (props: QuestionTitlePropsType) => {
+  const { text, level, isCenter, onChange, disabled } = props
+  const [form] = Form.useForm()
   function handleValueChange() {
     if (onChange) {
-      onChange(form.getFieldsValue());
+      onChange(form.getFieldsValue())
     }
   }
   useEffect(() => {
-    form.setFieldsValue({ text, level, isCenter });
-  }, [text, level, isCenter]);
+    form.setFieldsValue({ text, level, isCenter })
+  }, [text, level, isCenter])
   return (
     <div>
       <Form
@@ -40,6 +38,6 @@ const PropComponent: FC<QuestionTitlePropsType> = (
         </Form.Item>
       </Form>
     </div>
-  );
-};
-export default PropComponent;
+  )
+}
+export default PropComponent
