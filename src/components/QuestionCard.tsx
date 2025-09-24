@@ -40,11 +40,14 @@ const QuestionCard: FC<PropsType> = (props: PropsType) => {
   //复制问卷
   const { run: duplicateQuestion, loading: loadingDuplicateQuestion } = useRequest(
     async () => {
-      await duplicationQuestionService(_id)
-      nav(`/question/edit/${_id}`)
+      return await duplicationQuestionService(_id)
     },
     {
       manual: true,
+      onSuccess(res) {
+        message.success('复制成功')
+        nav(`/question/edit/${res.id || res._id}`)
+      },
     }
   )
   //删除问卷

@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import React, { FC, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Space, Form, Input } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
@@ -7,11 +7,39 @@ import { useRequest } from 'ahooks'
 import { REGISTER_PATH } from '../router'
 import { setToken } from '../utils/user-token'
 import styles from './Login.module.scss'
+import useLoadUserData from '../hooks/useLoadUserData'
+const USERNAME_KEY = 'USERNAME'
+const PASSWORD_KEY = 'PASSWORD'
+
+function rememberUser(username: string, password: string) {
+  localStorage.setItem(USERNAME_KEY, username)
+  localStorage.setItem(PASSWORD_KEY, password)
+}
+
+function deleteUserFromStorage() {
+  localStorage.removeItem(USERNAME_KEY)
+  localStorage.removeItem(PASSWORD_KEY)
+}
+
+function getUserInfoFromStorage() {
+  return {
+    username: localStorage.getItem(USERNAME_KEY),
+    password: localStorage.getItem(PASSWORD_KEY),
+  }
+}
+
 const Login: FC = () => {
-  const navigator = useNavigate()
-  const { run: login } = useRequest(
-    async values => {
-      const { username, password } = values
+  const nav = useNavigate()
+
+  const [form] = Form.useForm() // 第三方 hook
+
+  useEffect(() => {
+    const { username, password } = getUserInfoFromStorage()
+    form.setFieldsValue({ username, password })
+  }, [])
+
+  const { run } = useRequest(
+    async (username: string, password: string) => {
       const data = await loginService(username, password)
       return data
     },
@@ -19,19 +47,27 @@ const Login: FC = () => {
       manual: true,
       onSuccess(result) {
         const { token = '' } = result
-        setToken(token)
-        navigator('/')
+        setToken(token) // 存储 token
+        nav('/manage/list') // 导航到“我的问卷”
       },
     }
   )
+
   const onFinish = (values: any) => {
-    console.log('Received values of form: ', values)
-    login(values)
+    const { username = '', password, remember } = values || {}
+    console.log('zhixingle')
+    run(username, password) // 执行 ajax
+
+    if (remember) {
+      rememberUser(username, password)
+    } else {
+      deleteUserFromStorage()
+    }
   }
   return (
     <div className={styles.container}>
       <Space className={styles.form}>
-        <Form name="login" initialValues={{ remember: true }} onFinish={onFinish}>
+        <Form form={form} name="login" initialValues={{ remember: true }} onFinish={onFinish}>
           <h1>Login</h1>
           <Form.Item
             name="username"

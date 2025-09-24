@@ -9,6 +9,7 @@ import useLoadUserData from '../hooks/useLoadUserData'
 const { Header, Footer, Content } = Layout
 const MainLayout: FC = () => {
   const { waitingUserData } = useLoadUserData()
+  console.log('MainLayout - waitingUserData:', waitingUserData) // 添加调试信息
   useNavPage(waitingUserData)
   return (
     <Layout>

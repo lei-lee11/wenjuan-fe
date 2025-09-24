@@ -23,7 +23,7 @@ const ManageLayout: FC = () => {
   const { loading, run: handleCreate } = useRequest(createQuestionService, {
     manual: true,
     onSuccess(reuslt) {
-      nav(`/question/edit/${reuslt.id}`)
+      nav(`/question/edit/${reuslt.id || reuslt._id}`)
       message.success('创建成功')
     },
   })

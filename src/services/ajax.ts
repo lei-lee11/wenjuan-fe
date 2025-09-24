@@ -3,7 +3,9 @@ import { getToken } from '../utils/user-token'
 import axios from 'axios'
 
 const instance = axios.create({
+  baseURL: 'http://localhost:3005',
   timeout: 10 * 1000,
+  headers: {},
 })
 //request拦截，添加token
 instance.interceptors.request.use(

@@ -13,7 +13,6 @@ const UserInfo: FC = () => {
   function logout() {
     dispatch(logoutReducer())
     removeToken()
-    navigator('/login')
   }
   const UserInfo = (
     <div>

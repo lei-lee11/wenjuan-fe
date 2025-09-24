@@ -86,3 +86,12 @@ export const STAR_PATH = '/manage/staR'
 export const QUESTION_STAT_PATH = '/question/stat'
 export const QUESTION_EDIT_PATH = '/question/edit'
 export const QUESTION_PATH = '/question'
+export function isLoginOrRegister(pathname: string) {
+  if ([LOGIN_PATH, REGISTER_PATH].includes(pathname)) return true
+  return false
+}
+
+export function isNoNeedUserInfo(pathname: string) {
+  if ([HOME_PATH, LOGIN_PATH, REGISTER_PATH].includes(pathname)) return true
+  return false
+}

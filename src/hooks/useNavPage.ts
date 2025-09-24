@@ -1,29 +1,46 @@
-import useGetUseInfo from '../hooks/useGetUserInfo'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { LOGIN_PATH, REGISTER_PATH, LIST_PATH, HOME_PATH } from '../router'
 import { useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import useGetUserInfo from './useGetUserInfo'
+import { isLoginOrRegister, isNoNeedUserInfo, LIST_PATH, LOGIN_PATH } from '../router/index'
+import { getToken } from '../utils/user-token'
+
 function useNavPage(waitingUserData: boolean) {
-  const { username } = useGetUseInfo()
+  const { username } = useGetUserInfo()
   const { pathname } = useLocation()
   const nav = useNavigate()
+
   useEffect(() => {
+    console.log('useNavPage useEffect 执行', {
+      waitingUserData,
+      username,
+      hasToken: !!getToken(),
+    })
+
+    // 关键：等待用户数据加载完成
     if (waitingUserData) {
-      // 等待数据加载完成
+      console.log('useNavPage: 等待用户数据加载完成')
       return
     }
-    if (username) {
-      // 已登录
-      if ([LOGIN_PATH, REGISTER_PATH].includes(pathname)) {
+
+    // 检查是否已登录（通过 Redux 状态或 token）
+    if (username || getToken()) {
+      console.log('useNavPage: 用户已登录')
+      if (isLoginOrRegister(pathname)) {
         nav(LIST_PATH)
       }
       return
     }
-    //未登录
-    if ([LOGIN_PATH, HOME_PATH, REGISTER_PATH].includes(pathname)) {
+
+    // 未登录
+    console.log('useNavPage: 用户未登录')
+    if (isNoNeedUserInfo(pathname)) {
+      console.log('useNavPage: 在无需登录的页面')
       return
     } else {
+      console.log('useNavPage: 跳转到登录页')
       nav(LOGIN_PATH)
     }
-  }, [username, pathname, waitingUserData])
+  }, [waitingUserData, username, pathname])
 }
+
 export default useNavPage
